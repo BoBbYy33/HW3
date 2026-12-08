@@ -13,15 +13,19 @@ public class A {
 	}
 
 	public static void printA(B b) {
-		/* complete */
+		// This constructor calls b.methodC, which prints b's s1
+		new B(b, "");
 	}
 
 	public void printA2() {
-		/* complete */ 
+		// foo calls methodD on its argument, which prints that B's s2
+		B.foo(b);
 	}
 
 	public static void printA3(A a) {
-		/* complete */
+		// methodB prints the s3 of the B it is called on. A reaches the private field b of
+		// another A, because they are instances of the same class.
+		a.b.methodB(a.b);
 	}
 	
 }
