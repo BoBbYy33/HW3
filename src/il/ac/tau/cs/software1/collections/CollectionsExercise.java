@@ -1,6 +1,7 @@
 package il.ac.tau.cs.software1.collections;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
@@ -64,8 +65,14 @@ public class CollectionsExercise {
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
 		// A copy, so that the given list is not touched (it may even be unmodifiable)
 		List<Integer> sorted = new ArrayList<>(lst);
-		// List.sort is stable, which is what keeps equal elements in their original order
-		sorted.sort(Comparator.comparingDouble(number -> Math.cos(number % p)));
+		// Collections.sort is stable, which is what keeps equal elements in their original order
+		Collections.sort(sorted, new Comparator<Integer>() {
+
+			@Override
+			public int compare(Integer first, Integer second) {
+				return Double.compare(Math.cos(first % p), Math.cos(second % p));
+			}
+		});
 		return sorted;
 	}
 }
